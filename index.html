@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pro Certification Course Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Base */
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: #f0f3f8;
+      margin: 0;
+      color: #1e293b;
+    }
+    h1,h2,h3,h4,h5,h6 { margin: 0; }
+    a { text-decoration: none; }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(92deg, #4f46e5 0%, #6366f1 100%);
+      color: #fff;
+      padding: 4rem 1rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top:0; left:0; right:0; bottom:0;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      z-index: 1;
+      position: relative;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin: 1rem 0 2rem;
+      z-index: 1;
+      position: relative;
+    }
+    .search-form {
+      display: inline-flex;
+      border-radius: 50px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      z-index: 1;
+      position: relative;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .search-form input {
+      border: none;
+      padding: 1em 1.2em;
+      outline: none;
+      width: 340px;
+      font-size: 1rem;
+      background: transparent;
+      color: #fff;
+      font-weight: 500;
+    }
+    .search-form input::placeholder { color: rgba(255,255,255,0.8); }
+    .search-form button {
+      background: #6366f1;
+      color: #fff;
+      border: none;
+      padding: 0 1.5em;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+    .search-form button:hover { background: #4f46e5; }
+
+    /* Categories */
+    .categories ul {
+      display: flex;
+      gap: 1em;
+      overflow-x: auto;
+      list-style: none;
+      padding: 1em 2em;
+      margin: 0;
+    }
+    .categories li {
+      padding: 0.5em 1.5em;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #4f46e5;
+      background: #eef2ff;
+      transition: 0.3s ease;
+      white-space: nowrap;
+    }
+    .categories li:hover, .categories .active {
+      background: #4f46e5;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* Filters */
+    .filters-bar {
+      display: flex;
+      gap: 1em;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #fff;
+      padding: 0.8em 2em;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      border-radius: 1rem;
+      margin: 1rem 2rem;
+    }
+    .filters-bar select, .filters-bar input[type="checkbox"] {
+      padding: 0.5em 0.8em;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Course Cards */
+    .course-listings {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2em;
+      padding: 2em;
+    }
+    .course-card {
+      background: rgba(255,255,255,0.8);
+      border-radius: 1.5rem;
+      padding: 2em;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .course-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 48px rgba(0,0,0,0.15);
+    }
+    .platform-logo {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      margin-bottom: 1em;
+      border-radius: 10px;
+      background: #fff;
+      padding: 0.3em;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .category-label {
+      position: absolute;
+      right: 1.5em;
+      top: 1.5em;
+      padding: 0.2em 0.8em;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4f46e5;
+      background: rgba(79,70,229,0.1);
+    }
+    .course-card h3 {
+      margin: 0.7em 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    .course-info {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-bottom: 1.3em;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5em 1em;
+    }
+    .actions {
+      margin-top: auto;
+      display: flex;
+      gap: 0.6em;
+    }
+    .enroll-btn {
+      background: #4f46e5;
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      padding: 0.7em 1.5em;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: 0.3s ease;
+    }
+    .enroll-btn:hover { background: #6366f1; transform: scale(1.05); }
+    .badge-free { background: rgba(34,197,94,0.15); color: #16a34a; font-size: 0.8em; border-radius: 8px; padding: 0.2em 0.8em; font-weight: 500; }
+    .badge-certificate { background: rgba(250,204,21,0.15); color: #ca8a04; font-size: 0.8em; border-radius: 8px; padding: 0.2em 0.8em; font-weight: 500; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .course-listings { grid-template-columns: 1fr; padding: 1em; }
+      .search-form input { width: 140px; }
+      .filters-bar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1 style="
+  font-size: 3.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ffd700, #ffae00, #ffcc33);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 15px rgba(255, 215, 0, 0.6);
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 1px;
+">
+  LearnX
+</h1>
+
+
+      <h1>Discover 1000+ Certification Courses</h1>
+      <p>Your gateway to career advancement. Find, filter, and enroll—all in one place.</p>
+      <form class="search-form" onsubmit="event.preventDefault();">
+        <input type="text" id="main-search" placeholder="Search for courses, platforms, or skills..."/>
+        <button type="submit"><i class="fa fa-search"></i></button>
+      </form>
+    </div>
+  </header>
+
+  <nav class="categories">
+    <ul id="category-list">
+      <li class="active" data-category="All">All</li>
+      <li data-category="Technology">Technology</li>
+      <li data-category="Business">Business</li>
+      <li data-category="Data Science">Data Science</li>
+      <li data-category="Design">Design</li>
+      <li data-category="Health">Health</li>
+      <li data-category="Other">Other</li>
+    </ul>
+  </nav>
+
+  <section class="filters-bar">
+    <select id="level-filter">
+      <option value="All">All Levels</option>
+      <option value="Beginner">Beginner</option>
+      <option value="Intermediate">Intermediate</option>
+      <option value="Advanced">Advanced</option>
+    </select>
+    <select id="platform-filter">
+      <option value="All">All Platforms</option>
+      <option value="Coursera">Coursera</option>
+      <option value="edX">edX</option>
+      <option value="Udemy">Udemy</option>
+      <option value="Google">Google</option>
+      <option value="Alison">Alison</option>
+      <option value="NPTEL">NPTEL</option>
+    </select>
+    <label>
+      <input type="checkbox" id="free-filter" /> Free only
+    </label>
+    <label>
+      <input type="checkbox" id="cert-filter" /> With Certificate
+    </label>
+  </section>
+
+  <main class="course-listings" id="course-listings">
+    <!-- Courses rendered here -->
+  </main>
+
+ <script>
+const courses = [
+  {
+    title: "Google UX Design Professional Certificate",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Design",
+    duration: "6 months",
+    rating: "4.8",
+    enroll_url: "https://www.coursera.org/professional-certificates/google-ux-design",
+    isFree: false,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Data Science MicroMasters",
+    platform: "edX",
+    platform_logo: "https://www.edx.org/favicon.ico",
+    category: "Data Science",
+    duration: "1 year",
+    rating: "4.9",
+    enroll_url: "https://www.edx.org/micromasters/data-science",
+    isFree: false,
+    certificate: true,
+    level: "Advanced"
+  },
+  {
+    title: "Digital Marketing",
+    platform: "Google",
+    platform_logo: "data:image/png;base64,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",
+    category: "Business",
+    duration: "40 hrs",
+    rating: "4.7",
+    enroll_url: "https://grow.google/certificates/",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Complete Python Bootcamp",
+    platform: "Udemy",
+    platform_logo: "data:image/png;base64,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",
+    category: "Technology",
+    duration: "24 hrs",
+    rating: "4.6",
+    enroll_url: "data:image/png;base64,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",
+    isFree: false,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Introduction to Machine Learning",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Data Science",
+    duration: "3 months",
+    rating: "4.8",
+    enroll_url: "https://www.coursera.org/learn/machine-learning",
+    isFree: true,
+    certificate: true,
+    level: "Intermediate"
+  },
+  {
+    title: "NPTEL Programming and Data Structures",
+    platform: "NPTEL",
+    platform_logo: "data:image/jpeg;base64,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",
+    category: "Technology",
+    duration: "8 weeks",
+    rating: "4.5",
+    enroll_url: "https://onlinecourses.nptel.ac.in/",
+    isFree: true,
+    certificate: true,
+    level: "Intermediate"
+  },
+  {
+    title: "Alison Project Management",
+    platform: "Alison",
+    platform_logo: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxIQEBAQEBIVFhAPFRUVEhcREhAVFRAVFRYWFhYVGBUYHSggGB4mJxUVIjEhJSorLi4uFx81ODMtNygtLisBCgoKDg0OGhAQGi8eHyYuLTcuLS0rLSstLS0tLS0tNi0rLS04LS0tKysrKy0tMi0tKystLS0tLi0tLS0tLSstLf/AABEIAOEA4QMBIgACEQEDEQH/xAAcAAEAAgMBAQEAAAAAAAAAAAAABgcBBAUCAwj/xABKEAABAwIDBAYFBgkMAwEAAAABAAIDBBEFEiEGEzFRByJBYXGBFCMyNZFCUnKhssEzc4KDsbPC0fAXJENEU1RikpSi4eMVJdIW/8QAGgEBAQADAQEAAAAAAAAAAAAAAAECBAUDBv/EACcRAQABBAIBBAAHAAAAAAAAAAABAgMRMQQhEgVBUWETFCNxsdHh/9oADAMBAAIRAxEAPwC8UREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEWLpdBlFi6XQZREQEREBERAREQEREBERAREQEREBERAREQEREBERARF5JQfKrqBG0vdwHLie4LiDa2Dk/wDyj96zjFVmdkHst+sqJ4rT5XZh7LvqK+a5HrcxyJtW8Yj3+3V4fCt3I/U90rO10HJ/+UfvXTwfFIqqMSwuuwkjvBaSCCqhxysyMyj2n/UO0/ctro5x/wBGqNy8+pqDbXgyTg0+fD4Lo8LlXLndzUt3keixHHm5bzmPb6XFdZXlq9LqPnRERAREQEREBERAREQEREBERAREQEREBERAREQFy8dxVlO1ocbPlOSPvP8AH6QuhK4AEnQDiT2BU1tXjJq6lzwfVx9WL6I+V4k6/DkvG/maJiJxMtPmcyONTE7n4TTejvXiWMSjd21doPHsXMwSv30QJ9tuj/Hn5qV7P0d7ynwb95+74r4qx6b58iLfe+3Utc+quiK6dKWxqZzZ5WStLXxuLSPm5T/Bv3rR9IHerG6W9nrhtfG3hZk9uXyH+XA+I5Kso23K+up4+Jiil9dxOfVetRML22B2g9NpW5j66GzJL8T81/mPrBUoVCbI44aKqZL/AEbrNlHNhPHxHH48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",
+    category: "Business",
+    duration: "15 hrs",
+    rating: "4.4",
+    enroll_url: "https://alison.com/courses/project-management",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  // Technology & Programming
+  {
+    title: "AWS Solutions Architect Certification",
+    platform: "Simplilearn",
+    platform_logo: "https://www.simplilearn.com/static/frontend/images/favicon.ico",
+    category: "Technology",
+    duration: "4 months",
+    rating: "4.8",
+    enroll_url: "https://www.simplilearn.com/aws-certification-training-course",
+    isFree: false,
+    certificate: true,
+    level: "Intermediate"
+  },
+  {
+    title: "Google IT Support Professional Certificate",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Technology",
+    duration: "6 months",
+    rating: "4.8",
+    enroll_url: "https://www.coursera.org/professional-certificates/google-it-support",
+    isFree: false,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Microsoft Azure Fundamentals AZ-900",
+    platform: "Microsoft Learn",
+    platform_logo: "https://learn.microsoft.com/favicon.ico",
+    category: "Technology",
+    duration: "6 weeks",
+    rating: "4.6",
+    enroll_url: "https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "IBM Data Science Professional Certificate",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Data Science",
+    duration: "9 months",
+    rating: "4.8",
+    enroll_url: "https://www.coursera.org/professional-certificates/ibm-data-science",
+    isFree: false,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Python for Everybody",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Technology",
+    duration: "3 months",
+    rating: "4.7",
+    enroll_url: "https://www.coursera.org/specializations/python",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Complete Python Bootcamp",
+    platform: "Udemy",
+    platform_logo: "data:image/png;base64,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",
+    category: "Technology",
+    duration: "24 hrs",
+    rating: "4.6",
+    enroll_url: "https://www.udemy.com/course/complete-python-bootcamp/",
+    isFree: false,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Introduction to Java Programming",
+    platform: "edX",
+    platform_logo: "https://www.edx.org/favicon.ico",
+    category: "Technology",
+    duration: "6 weeks",
+    rating: "4.6",
+    enroll_url: "https://www.edx.org/course/introduction-to-java-programming",
+    isFree: true,
+    certificate: true,
+    level: "Intermediate"
+  },
+  {
+    title: "Front-End Web Developer Nanodegree",
+    platform: "Udacity",
+    platform_logo: "https://www.udacity.com/favicon.ico",
+    category: "Technology",
+    duration: "4 months",
+    rating: "4.7",
+    enroll_url: "https://www.udacity.com/course/front-end-web-developer-nanodegree--nd0011",
+    isFree: false,
+    certificate: true,
+    level: "Intermediate"
+  },
+  {
+    title: "Machine Learning",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Data Science",
+    duration: "3 months",
+    rating: "4.9",
+    enroll_url: "https://www.coursera.org/learn/machine-learning",
+    isFree: true,
+    certificate: true,
+    level: "Intermediate"
+  },
+  {
+    title: "NPTEL Programming and Data Structures",
+    platform: "NPTEL",
+    platform_logo: "data:image/jpeg;base64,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",
+    category: "Technology",
+    duration: "8 weeks",
+    rating: "4.5",
+    enroll_url: "https://onlinecourses.nptel.ac.in/",
+    isFree: true,
+    certificate: true,
+    level: "Intermediate"
+  },
+
+  // Cloud & DevOps
+  {
+    title: "Google Cloud Digital Leader Certificate",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Technology",
+    duration: "1 month",
+    rating: "4.7",
+    enroll_url: "https://www.coursera.org/professional-certificates/cloud-digital-leader-google-cloud",
+    isFree: false,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "DevOps on AWS",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Technology",
+    duration: "6 months",
+    rating: "4.6",
+    enroll_url: "https://www.coursera.org/specializations/aws-devops",
+    isFree: false,
+    certificate: true,
+    level: "Intermediate"
+  },
+  // Data Science, Statistics, AI
+  {
+    title: "Data Science MicroMasters",
+    platform: "edX",
+    platform_logo: "https://www.edx.org/favicon.ico",
+    category: "Data Science",
+    duration: "1 year",
+    rating: "4.9",
+    enroll_url: "https://www.edx.org/micromasters/data-science",
+    isFree: false,
+    certificate: true,
+    level: "Advanced"
+  },
+  {
+    title: "Excel Skills for Data Analytics",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Data Science",
+    duration: "2 months",
+    rating: "4.7",
+    enroll_url: "https://www.coursera.org/learn/excel-data-analytics",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Statistics for Data Science and Business Analysis",
+    platform: "Udemy",
+    platform_logo: "data:image/png;base64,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",
+    category: "Data Science",
+    duration: "5 hrs",
+    rating: "4.8",
+    enroll_url: "https://www.udemy.com/course/statistics-for-data-science-and-business-analysis/",
+    isFree: false,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Deep Learning Specialization",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Data Science",
+    duration: "5 months",
+    rating: "4.9",
+    enroll_url: "https://www.coursera.org/specializations/deep-learning",
+    isFree: false,
+    certificate: true,
+    level: "Advanced"
+  },
+  {
+    title: "AI for Everyone",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Data Science",
+    duration: "4 weeks",
+    rating: "4.8",
+    enroll_url: "https://www.coursera.org/learn/ai-for-everyone",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  // Business, Finance & Management
+  {
+    title: "Digital Marketing",
+    platform: "Google",
+    platform_logo: "data:image/png;base64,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",
+    category: "Business",
+    duration: "40 hrs",
+    rating: "4.7",
+    enroll_url: "https://grow.google/certificates/",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Business Foundations Specialization",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Business",
+    duration: "3-6 months",
+    rating: "4.8",
+    enroll_url: "https://www.coursera.org/specializations/wharton-business-foundations",
+    isFree: false,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Finance for Non-Finance Professionals",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Business",
+    duration: "5 weeks",
+    rating: "4.7",
+    enroll_url: "https://www.coursera.org/learn/finance-for-non-finance",
+    isFree: false,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Fundamentals of Digital Marketing",
+    platform: "Google",
+    platform_logo: "data:image/png;base64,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",
+    category: "Business",
+    duration: "40 hrs",
+    rating: "4.9",
+    enroll_url: "https://learndigital.withgoogle.com/digitalgarage/course/digital-marketing",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Alison Project Management",
+    platform: "Alison",
+    platform_logo: "https://alison.com/favicon.ico",
+    category: "Business",
+    duration: "15 hrs",
+    rating: "4.4",
+    enroll_url: "https://alison.com/courses/project-management",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Project Management Professional (PMP)",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Business",
+    duration: "6 months",
+    rating: "4.7",
+    enroll_url: "https://www.coursera.org/professional-certificates/project-management",
+    isFree: false,
+    certificate: true,
+    level: "Intermediate"
+  },
+  {
+    title: "Speak Freely, Think Critically: The Free Speech Balance Act",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Business",
+    duration: "4 weeks",
+    rating: "4.8",
+    enroll_url: "https://www.coursera.org/learn/speak-freely-think-critically",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+
+  // Marketing
+  {
+    title: "HubSpot Inbound Marketing Certification",
+    platform: "HubSpot Academy",
+    platform_logo: "https://academy.hubspot.com/favicon.ico",
+    category: "Business",
+    duration: "5 hrs",
+    rating: "4.6",
+    enroll_url: "https://academy.hubspot.com/courses/inbound-marketing",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Google Analytics Academy",
+    platform: "Google",
+    platform_logo: "data:image/png;base64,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",
+    category: "Business",
+    duration: "10 hrs",
+    rating: "4.8",
+    enroll_url: "https://analytics.google.com/analytics/academy/",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  // Soft Skills & Personal Development
+  {
+    title: "English for Career Development",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Other",
+    duration: "2 months",
+    rating: "4.7",
+    enroll_url: "https://www.coursera.org/learn/careerdevelopment",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Critical Thinking & Problem-Solving",
+    platform: "edX",
+    platform_logo: "https://www.edx.org/favicon.ico",
+    category: "Other",
+    duration: "8 weeks",
+    rating: "4.6",
+    enroll_url: "https://www.edx.org/course/critical-thinking-problem-solving",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Effective Communication Skills",
+    platform: "Alison",
+    platform_logo: "https://alison.com/favicon.ico",
+    category: "Other",
+    duration: "10 hrs",
+    rating: "4.5",
+    enroll_url: "https://alison.com/course/effective-communication-skills",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  // Health & Life Sciences
+  {
+    title: "Epidemiology: The Basic Science of Public Health",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Health",
+    duration: "5 weeks",
+    rating: "4.8",
+    enroll_url: "https://www.coursera.org/learn/epidemiology",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Introduction to Psychology",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Health",
+    duration: "4 months",
+    rating: "4.7",
+    enroll_url: "https://www.coursera.org/learn/introduction-psychology",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Nutrition and Lifestyle in Pregnancy",
+    platform: "FutureLearn",
+    platform_logo: "https://www.futurelearn.com/favicon.ico",
+    category: "Health",
+    duration: "3 weeks",
+    rating: "4.5",
+    enroll_url: "https://www.futurelearn.com/courses/nutrition-pregnancy",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "First Aid Certification",
+    platform: "Udemy",
+    platform_logo: "data:image/png;base64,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",
+    category: "Health",
+    duration: "2 hrs",
+    rating: "4.5",
+    enroll_url: "https://www.udemy.com/course/first-aid/",
+    isFree: false,
+    certificate: true,
+    level: "Beginner"
+  },
+  // Languages & Social Sciences
+  {
+    title: "Mandarin Chinese Level 1",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Other",
+    duration: "6 weeks",
+    rating: "4.7",
+    enroll_url: "https://www.coursera.org/learn/learn-chinese",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Japanese for Beginners",
+    platform: "edX",
+    platform_logo: "https://www.edx.org/favicon.ico",
+    category: "Other",
+    duration: "5 weeks",
+    rating: "4.6",
+    enroll_url: "https://www.edx.org/course/japanese-introductory-i",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Social Psychology",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Health",
+    duration: "7 weeks",
+    rating: "4.7",
+    enroll_url: "https://www.coursera.org/learn/social-psychology",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  // Design & Creativity
+  {
+    title: "Google UX Design Professional Certificate",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Design",
+    duration: "6 months",
+    rating: "4.8",
+    enroll_url: "https://www.coursera.org/professional-certificates/google-ux-design",
+    isFree: false,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Introduction to Graphic Design",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Design",
+    duration: "4 weeks",
+    rating: "4.7",
+    enroll_url: "https://www.coursera.org/learn/graphic-design",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "UI/UX Design Specialization",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Design",
+    duration: "4 months",
+    rating: "4.6",
+    enroll_url: "https://www.coursera.org/specializations/ui-ux-design",
+    isFree: false,
+    certificate: true,
+    level: "Intermediate"
+  },
+  {
+    title: "Professional Diploma in Graphic Design",
+    platform: "Alison",
+    platform_logo: "https://alison.com/favicon.ico",
+    category: "Design",
+    duration: "20 hrs",
+    rating: "4.7",
+    enroll_url: "https://alison.com/course/diploma-in-graphic-design",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  // Engineering & Professional
+  {
+    title: "Six Sigma Yellow Belt Specialization",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Technology",
+    duration: "2 months",
+    rating: "4.7",
+    enroll_url: "https://www.coursera.org/specializations/six-sigma-yellow-belt",
+    isFree: false,
+    certificate: true,
+    level: "Intermediate"
+  },
+  {
+    title: "Engineering Project Management",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Technology",
+    duration: "4 months",
+    rating: "4.6",
+    enroll_url: "https://www.coursera.org/specializations/engineering-project-management",
+    isFree: false,
+    certificate: true,
+    level: "Advanced"
+  },
+  {
+    title: "Lean Six Sigma Green Belt",
+    platform: "Simplilearn",
+    platform_logo: "https://www.simplilearn.com/static/frontend/images/favicon.ico",
+    category: "Business",
+    duration: "3 months",
+    rating: "4.7",
+    enroll_url: "https://www.simplilearn.com/lean-six-sigma-green-belt-certification-training",
+    isFree: false,
+    certificate: true,
+    level: "Intermediate"
+  },
+  // India/Asia region special
+  {
+    title: "SWAYAM Data Structures and Algorithms",
+    platform: "SWAYAM",
+    platform_logo: "https://swayam.gov.in/images/favicon.ico",
+    category: "Technology",
+    duration: "8 weeks",
+    rating: "4.5",
+    enroll_url: "https://swayam.gov.in/nd1_noc24_cs01/preview",
+    isFree: true,
+    certificate: true,
+    level: "Intermediate"
+  },
+  {
+    title: "AICTE: Python Programming",
+    platform: "AICTE",
+    platform_logo: "https://www.aicte-india.org/sites/default/files/favicon.ico",
+    category: "Technology",
+    duration: "4 weeks",
+    rating: "4.6",
+    enroll_url: "https://free.aicte-india.org/courses/python-programming",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  // Extra (to reach 50)
+  {
+    title: "Cloud Computing Basics",
+    platform: "edX",
+    platform_logo: "https://www.edx.org/favicon.ico",
+    category: "Technology",
+    duration: "4 weeks",
+    rating: "4.5",
+    enroll_url: "https://www.edx.org/course/cloud-computing-basics",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "AI for Leaders",
+    platform: "UpGrad",
+    platform_logo: "https://www.upgrad.com/favicon.ico",
+    category: "Business",
+    duration: "6 weeks",
+    rating: "4.6",
+    enroll_url: "https://www.upgrad.com/course/ai-for-leaders",
+    isFree: true,
+    certificate: true,
+    level: "Intermediate"
+  },
+  {
+    title: "SkillUp Digital Marketing",
+    platform: "Simplilearn",
+    platform_logo: "https://www.simplilearn.com/static/frontend/images/favicon.ico",
+    category: "Business",
+    duration: "8 hrs",
+    rating: "4.7",
+    enroll_url: "https://www.simplilearn.com/skillup-digital-marketing-basics-skillup",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Harvard: CS50's Introduction to Computer Science",
+    platform: "edX",
+    platform_logo: "https://www.edx.org/favicon.ico",
+    category: "Technology",
+    duration: "12 weeks",
+    rating: "4.9",
+    enroll_url: "https://pll.harvard.edu/course/cs50-introduction-computer-science",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "HP LIFE: Social Media Marketing",
+    platform: "HP LIFE",
+    platform_logo: "data:image/png;base64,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",
+    category: "Business",
+    duration: "5 hrs",
+    rating: "4.6",
+    enroll_url: "https://www.life-global.org/course/social-media-marketing",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  // FreeCodeCamp, OpenLearn etc for broad reach
+  {
+    title: "Responsive Web Design",
+    platform: "freeCodeCamp",
+    platform_logo: "data:image/png;base64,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",
+    category: "Technology",
+    duration: "300 hrs",
+    rating: "4.8",
+    enroll_url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Introduction to Cybersecurity",
+    platform: "OpenLearn",
+    platform_logo: "data:image/png;base64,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",
+    category: "Technology",
+    duration: "8 weeks",
+    rating: "4.5",
+    enroll_url: "https://www.open.edu/openlearn/science-maths-technology/introduction-cyber-security/content-section-0",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  },
+  {
+    title: "Getting Started with Microsoft Excel",
+    platform: "Coursera",
+    platform_logo: "download.png",
+    category: "Business",
+    duration: "3 weeks",
+    rating: "4.7",
+    enroll_url: "https://www.coursera.org/learn/getting-started-with-excel",
+    isFree: true,
+    certificate: true,
+    level: "Beginner"
+  }
+];
+
+const listing = document.getElementById('course-listings');
+const searchBar = document.getElementById('main-search');
+const categoryList = document.getElementById('category-list');
+const levelFilter = document.getElementById('level-filter');
+const platformFilter = document.getElementById('platform-filter');
+const freeFilter = document.getElementById('free-filter');
+const certFilter = document.getElementById('cert-filter');
+
+function renderCourses(list) {
+  listing.innerHTML = '';
+  if (list.length === 0) {
+    listing.innerHTML = '<p style="font-size:1.2em;">No courses found.</p>';
+    return;
+  }
+  list.forEach(course => {
+    listing.innerHTML += `
+    <div class="course-card">
+      <img class="platform-logo" src="${course.platform_logo}" alt="${course.platform} Logo"/>
+      <span class="category-label">${course.category}</span>
+      <h3>${course.title}</h3>
+      <div class="course-info">
+        <span><i class="fa fa-chalkboard-teacher"></i> ${course.platform}</span> &nbsp;
+        <span><i class="fa fa-clock"></i> ${course.duration}</span> &nbsp;
+        <span><i class="fa fa-star"></i> ${course.rating}</span> &nbsp;
+        <span><i class="fa fa-layer-group"></i> ${course.level}</span> &nbsp;
+        ${course.isFree ? '<span class="badge-free">Free</span>' : ''}
+        ${course.certificate ? '<span class="badge-certificate">Certificate</span>' : ''}
+      </div>
+      <div class="actions">
+        <a class="enroll-btn" href="${course.enroll_url}" target="_blank">Enroll Now</a>
+      </div>
+    </div>
+    `;
+  });
+}
+
+function filterCourses() {
+  let filtered = courses.slice();
+  // Category
+  const activeCat = categoryList.querySelector('.active').dataset.category;
+  if (activeCat && activeCat !== "All") {
+    filtered = filtered.filter(c => c.category === activeCat);
+  }
+  // Level
+  const level = levelFilter.value;
+  if (level !== "All") {
+    filtered = filtered.filter(c => c.level === level);
+  }
+  // Platform
+  const platform = platformFilter.value;
+  if (platform !== "All") {
+    filtered = filtered.filter(c => c.platform === platform);
+  }
+  // Free
+  if (freeFilter.checked) {
+    filtered = filtered.filter(c => c.isFree);
+  }
+  // Certificate
+  if (certFilter.checked) {
+    filtered = filtered.filter(c => c.certificate);
+  }
+  // Search
+  const term = (searchBar.value || '').toLowerCase();
+  if (term.length > 0) {
+    filtered = filtered.filter(c =>
+      c.title.toLowerCase().includes(term) ||
+      c.category.toLowerCase().includes(term) ||
+      c.platform.toLowerCase().includes(term)
+    );
+  }
+  renderCourses(filtered);
+}
+
+// Events
+searchBar.addEventListener('input', filterCourses);
+levelFilter.addEventListener('change', filterCourses);
+platformFilter.addEventListener('change', filterCourses);
+freeFilter.addEventListener('input', filterCourses);
+certFilter.addEventListener('input', filterCourses);
+categoryList.querySelectorAll('li').forEach(li => {
+  li.addEventListener('click', (e) => {
+    categoryList.querySelectorAll('li').forEach(n => n.classList.remove('active'));
+    e.target.classList.add('active');
+    filterCourses();
+  });
+});
+
+// Initial render
+renderCourses(courses);
+  </script>
+  <!-- Footer -->
+<footer style="
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  border-top: 2px solid rgba(255,255,255,0.1);
+  letter-spacing: 0.5px;
+">
+  <p style="margin: 0; color: rgba(255,255,255,0.85);">
+    © 2025 <span style="font-weight:600; background: linear-gradient(90deg,#00f2fe,#4facfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">LearnX</span> 
+    — Built  by <span style="font-weight:700; color:#ffcc33;">Deepak Uppala</span>
+  </p>
+</footer>
+
+</body>
+</html>
